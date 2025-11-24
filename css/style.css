@@ -1,0 +1,167 @@
+:root {
+    --primary-color: #007BFF;
+    --secondary-color: #FF6B6B;
+    --light-color: #F9F9F9;
+    --dark-color: #222;
+}
+
+/* ===================== Базовые стили ===================== */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Arial',sans-serif; line-height:1.6; color:#333; background:var(--light-color); }
+
+/* ===================== КОНТЕЙНЕРЫ ===================== */
+.container { width:90%; max-width:1200px; margin:0 auto; padding:0 15px; }
+
+/* ===================== HEADER ===================== */
+header { background:#fff; padding:20px 0; box-shadow:0 2px 5px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; }
+header .logo { height:50px; }
+nav ul { list-style:none; display:flex; gap:25px; justify-content:center; }
+nav ul li a { text-decoration:none; color:#333; font-weight:bold; padding:5px 10px; transition:0.3s; }
+nav ul li a:hover, nav ul li a.active { color:var(--primary-color); background:rgba(0,123,255,0.1); border-radius:5px; }
+
+/* Бургер */
+.burger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.burger span { width:25px; height:3px; background:#333; border-radius:2px; }
+
+/* ===================== HERO ===================== */
+.hero { display:flex; align-items:center; justify-content:center; padding:60px 20px; text-align:center; color:#fff; position:relative; overflow:hidden; }
+.hero-inner { position:relative; max-width:900px; text-align:center; animation:heroLoad 1s ease forwards; }
+.hero-main { width:100%; border-radius:20px; transform:scale(0.95); opacity:0; animation:heroImageLoad 1s ease forwards; animation-delay:0.3s; }
+.hero-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
+.hero-text h1, .hero-text p { margin-bottom:10px; }
+.mobile-btn { display:none; }
+.desktop-text { display:block; }
+
+/* Для остальных страниц: растянутый hero */
+.hero-bg { background-size:cover; background-position:center; padding:100px 20px; border-radius:0; color:#fff; text-align:center; }
+
+/* ===================== FEATURES / SERVICES / PORTFOLIO ===================== */
+.features, .services-list, .portfolio-list { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; padding:50px 0; }
+.feature, .service-item, .portfolio-item { background:#fff; flex:1 1 300px; max-width:400px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); overflow:hidden; transition:transform 0.3s,box-shadow 0.3s; }
+.feature img, .service-item img, .portfolio-item img { width:100%; display:block; transition:transform 0.5s; }
+.feature:hover img, .service-item:hover img, .portfolio-item:hover img { transform:scale(1.05); }
+.feature:hover, .service-item:hover, .portfolio-item:hover { transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+.feature h3, .service-item h3, .portfolio-item h3 { text-align:center; padding:15px; color:var(--primary-color); }
+
+/* ===================== CONTACT FORM ===================== */
+.contact-form form { display:flex; flex-direction:column; gap:15px; max-width:600px; margin:0 auto; }
+.contact-form input, .contact-form textarea { padding:12px; border:1px solid #ccc; border-radius:6px; font-size:1rem; transition:0.3s; }
+.contact-form input:focus, .contact-form textarea:focus { border-color:var(--primary-color); outline:none; }
+.contact-form button { width:150px; align-self:center; }
+
+/* ===================== FOOTER ===================== */
+footer { background:var(--dark-color); color:#fff; text-align:center; padding:25px 0; }
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes fadeInUp { 0% {opacity:0; transform:translateY(30px);} 100% {opacity:1; transform:translateY(0);} }
+.scroll-reveal { opacity:0; transform:translateY(50px); transition:opacity 0.8s ease-out, transform 0.8s ease-out; }
+.scroll-reveal.visible { opacity:1; transform:translateY(0); }
+
+/* Hero animation */
+@keyframes heroLoad { from{opacity:0;} to{opacity:1;} }
+@keyframes heroImageLoad { 0%{transform:scale(0.95); opacity:0;} 100%{transform:scale(1); opacity:1;} }
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:991px){ 
+    nav ul{flex-wrap:wrap;gap:15px;} 
+    .feature,.service-item,.portfolio-item{max-width:45%;} 
+    .hero,.hero-bg{padding:60px 20px;} 
+    .burger{display:flex;} 
+}
+@media(max-width:767px){ 
+    nav ul{flex-direction:column;gap:10px;text-align:center;} 
+    .feature,.service-item,.portfolio-item{max-width:100%;} 
+    .hero,.hero-bg{padding:50px 15px;} 
+    .btn{width:100%; text-align:center;} 
+    .desktop-text{display:none;} 
+    .mobile-btn{display:inline-block;} 
+}
+@media(max-width:480px){ 
+    header .logo{height:40px;} 
+    .hero-text h1{font-size:1.8rem;} 
+    .hero-text p{font-size:1rem;} 
+}
+
+/* =====================
+   BURGER MENU
+===================== */
+.burger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.burger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: var(--dark-color);
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+/* Анимация крестика */
+.burger.toggle span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.toggle span:nth-child(2) {
+    opacity: 0;
+}
+.burger.toggle span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Скрытое меню по умолчанию */
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+@media (max-width: 767px) {
+    .burger { display: flex; }
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        height: calc(100vh - 70px);
+        width: 200px;
+        background: var(--light-color);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    }
+    .nav-links.nav-active {
+        transform: translateX(0);
+    }
+    .nav-links li {
+        margin: 15px 0;
+    }
+}
+
+.mobile-btn {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .hero-text .btn {
+        display: none; /* прячем обычную кнопку на мобилках */
+    }
+    .mobile-btn {
+        display: inline-block;
+        padding: 12px 20px;
+        background: var(--primary-color);
+        color: #fff;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        text-align: center;
+        transition: 0.3s;
+    }
+    .mobile-btn:hover {
+        background: var(--secondary-color);
+    }
+}
